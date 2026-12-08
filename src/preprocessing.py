@@ -54,7 +54,7 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
             df["TotalCharges"] = df["TotalCharges"].fillna(0.0)
 
     # Encode target variable from Yes/No to 1/0
-    if "Churn" in df.columns and df["Churn"].dtype == "object":
+    if "Churn" in df.columns and pd.api.types.is_string_dtype(df["Churn"]):
         df["Churn"] = df["Churn"].map({"Yes": 1, "No": 0})
         logger.info("Encoded Churn target: Yes->1, No->0")
 

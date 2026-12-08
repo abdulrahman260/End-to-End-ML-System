@@ -36,7 +36,7 @@ def get_column_lists(df: pd.DataFrame) -> Tuple[list[str], list[str], list[str]]
     categorical = [
         c
         for c in df.columns
-        if c not in numeric + binary and df[c].dtype == "object"
+        if c not in numeric + binary and pd.api.types.is_string_dtype(df[c])
     ]
     return numeric, binary, categorical
 
