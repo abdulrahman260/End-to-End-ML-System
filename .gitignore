@@ -31,3 +31,8 @@ mlruns/
 
 # OS
 Thumbs.db
+
+# Log files
+api_log.txt
+api_test.log
+api_test2.log

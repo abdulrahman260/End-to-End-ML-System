@@ -2,6 +2,18 @@
 
 from __future__ import annotations
 
+# NumPy 2.0 compatibility shims for Plotly (np.bool8, np.int0, etc. removed in NumPy 2.0)
+import numpy as _np
+for _attr, _replacement in [
+    ("bool8", "bool_"),
+    ("int0", "int_"),
+    ("float0", "float_"),
+    ("complex0", "complex_"),
+    ("object0", "object_"),
+]:
+    if not hasattr(_np, _attr) and hasattr(_np, _replacement):
+        setattr(_np, _attr, getattr(_np, _replacement))
+
 from pathlib import Path
 
 import pandas as pd
