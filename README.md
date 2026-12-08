@@ -188,6 +188,90 @@ mlflow ui
 
 Then open http://localhost:5000.
 
+## Complete Runbook — All Remaining Steps
+
+### A. Start the Dashboard (Phase 8)
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Then open **http://localhost:8501** for:
+- Single customer churn prediction
+- Batch prediction with CSV upload
+- Churn distribution visualizations
+- Model performance comparison
+
+### B. View Experiment Tracking (Phase 9)
+
+```bash
+mlflow ui
+```
+
+Then open **http://localhost:5000** to compare all 4 model runs with hyperparameters and metrics.
+
+### C. Run Automated Tests (Phase 9)
+
+```bash
+pytest tests/ -v
+```
+
+8 tests cover: data cleaning, missing value handling, train/val/test split, preprocessing, model training, metrics computation, and prediction output validation.
+
+### D. SHAP Model Explainability (Phase 6)
+
+SHAP explains *why* a customer gets a high churn-risk prediction.
+
+```bash
+# Install SHAP (may require --user or --ignore-installed on some environments)
+pip install shap
+
+# Run explainability on the best model
+python -m src.explain
+```
+
+Outputs:
+- `reports/shap_importance_<model>.png` — global feature importance
+- `reports/shap_importance_<model>.csv` — ranked feature importance
+- `reports/shap_force_<model>_customer0.html` — individual prediction explanation
+
+> **Note:** In this environment, SHAP installation was blocked by file permissions. Install it in a clean virtual environment if you encounter access errors.
+
+### E. Docker Deployment (Phase 10)
+
+```bash
+# Build the image
+docker build -t churn-ml-system .
+
+# Run the API
+docker run -p 8000:8000 churn-ml-system
+
+# Run the dashboard
+docker run -p 8501:8501 churn-ml-system \
+  python -m streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+```
+
+### F. Push to GitHub
+
+```bash
+# Create a new repository on GitHub (do NOT initialize with README)
+
+# Add remote and push
+git remote add origin https://github.com/<your-username>/end-to-end-ml-system.git
+git branch -M main
+git push -u origin main
+```
+
+### G. Full Pipeline (one-liner)
+
+```bash
+python -m src.preprocessing   # Phase 3: clean + split
+python -m src.train           # Phase 4-5: train 4 models + MLflow
+python -m src.explain         # Phase 6: SHAP explainability
+python -m uvicorn api.main:app --reload   # Phase 7: API
+streamlit run dashboard/app.py            # Phase 8: Dashboard
+```
+
 ## License
 
 MIT
