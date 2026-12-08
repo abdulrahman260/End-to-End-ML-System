@@ -133,15 +133,19 @@ def train_and_tune(
                 pass
         for metric_name, value in metrics.items():
             mlflow.log_metric(metric_name, value)
-        mlflow.sklearn.log_model(
-            model,
-            artifact_path="model",
-            skops_trusted_types=[
-                "sklearn.tree._tree.Tree",
-                "xgboost.core.Booster",
-                "xgboost.sklearn.XGBClassifier",
-            ],
-        )
+        # MLflow 3.x requires skops_trusted_types for tree-based models
+        try:
+            mlflow.sklearn.log_model(
+                model,
+                artifact_path="model",
+                skops_trusted_types=[
+                    "sklearn.tree._tree.Tree",
+                    "xgboost.core.Booster",
+                    "xgboost.sklearn.XGBClassifier",
+                ],
+            )
+        except TypeError:
+            mlflow.sklearn.log_model(model, artifact_path="model")
 
     logger.info("%s validation metrics: %s", model_name, metrics)
     return model, metrics
