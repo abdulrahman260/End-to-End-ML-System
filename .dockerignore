@@ -1,0 +1,65 @@
+# Docker ignore file
+# Exclude files and directories that should not be included in the Docker image
+
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Python environments
+.venv/
+env/
+venv/
+
+# Data (large files, downloaded at runtime)
+data/raw/*.csv
+data/processed/*.csv
+
+# MLflow tracking
+mlruns/
+
+# Models (trained at runtime)
+models/*.joblib
+models/*.pkl
+
+# Reports (generated at runtime)
+reports/*.png
+reports/*.json
+reports/*.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Logs
+*.log
+
+# Tests cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Notebooks (not needed for runtime)
+notebooks/*.ipynb
+
+# Log files from local development
+api_log.txt
+api_test.log
+api_test2.log
